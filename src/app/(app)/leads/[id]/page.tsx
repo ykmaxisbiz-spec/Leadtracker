@@ -5,7 +5,7 @@ import { FollowUpForm } from "@/components/follow-up-form";
 import { PageTitle, StageBadge, phoneLinks } from "@/components/ui";
 import { niceDate, niceDateTime, today, whenText } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
-import { STAGES, STAGE_LABEL, type Lead, type Note } from "@/lib/types";
+import { STAGES, STAGE_LABEL, isOpen, type Lead, type Note } from "@/lib/types";
 
 export default async function LeadPage({ params }: PageProps<"/leads/[id]">) {
   const { id } = await params;
@@ -19,7 +19,7 @@ export default async function LeadPage({ params }: PageProps<"/leads/[id]">) {
   const notes = (notesData ?? []) as Note[];
   const links = phoneLinks(lead.phone);
   const late = lead.next_follow_up !== null && lead.next_follow_up < today();
-  const open = lead.stage === "new" || lead.stage === "talking";
+  const open = isOpen(lead.stage);
 
   return (
     <div className="space-y-5">
@@ -60,13 +60,13 @@ export default async function LeadPage({ params }: PageProps<"/leads/[id]">) {
 
       <div>
         <p className="mb-2 text-sm font-medium text-slate-700">Change stage</p>
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-3 gap-2">
           {STAGES.map((s) => (
             <form key={s} action={setStage}>
               <input type="hidden" name="lead_id" value={lead.id} />
               <input type="hidden" name="stage" value={s} />
               <button
-                className={`w-full rounded-xl py-2.5 text-sm font-semibold ${
+                className={`w-full rounded-xl px-1 py-2.5 text-[13px] font-semibold leading-tight ${
                   lead.stage === s ? "bg-blue-700 text-white" : "bg-white text-slate-700 ring-1 ring-slate-300"
                 }`}
               >
@@ -77,7 +77,7 @@ export default async function LeadPage({ params }: PageProps<"/leads/[id]">) {
         </div>
         {!open && (
           <p className="mt-2 text-sm text-slate-500">
-            This lead is closed. Tap New or Talking to follow up again.
+            This lead is closed. Tap another stage to follow up again.
           </p>
         )}
       </div>

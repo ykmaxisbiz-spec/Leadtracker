@@ -21,12 +21,12 @@ export function LeadForm({ lead, defaultDate }: { lead?: Lead; defaultDate: stri
           name="phone"
           type="tel"
           inputMode="tel"
-          placeholder="+60 12 345 6789"
+          placeholder="012-345 6789"
           defaultValue={v?.phone ?? (lead?.phone ?? "")}
           className={inputClass}
         />
       </Field>
-      <Field label="Company">
+      <Field label="Business">
         <input name="company" defaultValue={v?.company ?? (lead?.company ?? "")} className={inputClass} />
       </Field>
       <Field label="Where did this lead come from?">

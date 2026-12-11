@@ -2,7 +2,7 @@ import Link from "next/link";
 import { LeadCard } from "@/components/lead-card";
 import { addDays, today } from "@/lib/dates";
 import { createClient } from "@/lib/supabase/server";
-import type { Lead } from "@/lib/types";
+import { OPEN_STAGES, type Lead } from "@/lib/types";
 
 export default async function TodayPage() {
   const supabase = await createClient();
@@ -12,7 +12,7 @@ export default async function TodayPage() {
   const { data } = await supabase
     .from("leads")
     .select("*")
-    .in("stage", ["new", "talking"])
+    .in("stage", OPEN_STAGES)
     .lte("next_follow_up", weekAhead)
     .order("next_follow_up", { ascending: true });
 

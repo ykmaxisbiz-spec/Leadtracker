@@ -8,8 +8,9 @@ taps to call or WhatsApp, writes a short note and picks the next follow-up date.
   salesperson can only see and change their own leads.
 - **Keys:** never in the code. They live in `.env.local` on your computer and in
   Vercel's Environment Variables. `.env.local` is ignored by git.
-- **Data is dummy only:** 5 test salespeople (`aina@`, `ben@`, `chitra@`, `daniel@`,
-  `farah@example.com`) and 40 fake leads.
+- **Data is dummy only:** 5 test salespeople (`aina@`, `ben@`, `kumar@`, `meiling@`,
+  `farid@example.com`) and the 15 fake leads in `supabase/dummy-leads.csv`.
+- **Stages:** New, Contacted, Demo booked, Quotation sent, Won, Lost.
 
 ## Step 1. Make the Supabase project
 

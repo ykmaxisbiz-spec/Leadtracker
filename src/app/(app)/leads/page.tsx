@@ -42,7 +42,7 @@ export default async function AllLeadsPage({ searchParams }: PageProps<"/leads">
       <h1 className="mb-4 text-2xl font-bold">All leads</h1>
       <form className="mb-3">
         {stage && <input type="hidden" name="stage" value={stage} />}
-        <input name="q" defaultValue={q} placeholder="Search name, company or phone" className={inputClass} />
+        <input name="q" defaultValue={q} placeholder="Search name, business or phone" className={inputClass} />
       </form>
       <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {chip("", "All")}

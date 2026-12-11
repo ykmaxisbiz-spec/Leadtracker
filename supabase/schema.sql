@@ -16,7 +16,7 @@ create table if not exists public.leads (
   phone text,
   company text,
   source text,
-  stage text not null default 'new' check (stage in ('new', 'talking', 'won', 'lost')),
+  stage text not null default 'new' check (stage in ('new', 'contacted', 'demo', 'quoted', 'won', 'lost')),
   next_follow_up date,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()

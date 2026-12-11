@@ -90,9 +90,9 @@ export async function logFollowUp(_prev: FormState, form: FormData): Promise<For
     if (error) return { error: "Could not save the note. Please try again.", values: kept(form) };
   }
   const update: { next_follow_up: string | null; stage?: Stage } = { next_follow_up: next };
-  // A brand-new lead that we have now spoken to moves to "Talking".
+  // A brand-new lead that we have now spoken to moves to "Contacted".
   const { data: lead } = await supabase.from("leads").select("stage").eq("id", leadId).single();
-  if (lead?.stage === "new") update.stage = "talking";
+  if (lead?.stage === "new") update.stage = "contacted";
 
   const { error } = await supabase.from("leads").update(update).eq("id", leadId);
   if (error) return { error: "Could not save. Please try again.", values: kept(form) };

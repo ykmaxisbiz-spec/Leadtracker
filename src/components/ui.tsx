@@ -45,6 +45,8 @@ export function ErrorText({ text }: { text?: string }) {
 
 export function phoneLinks(phone: string | null) {
   if (!phone) return null;
-  const digits = phone.replace(/[^\d]/g, "");
+  let digits = phone.replace(/[^\d]/g, "");
+  // Malaysian numbers like 012-345 6789 need the country code (60) for WhatsApp
+  if (digits.startsWith("0")) digits = "6" + digits;
   return { tel: `tel:${phone.replace(/\s/g, "")}`, wa: `https://wa.me/${digits}` };
 }

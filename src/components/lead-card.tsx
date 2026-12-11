@@ -12,7 +12,7 @@ export function LeadCard({ lead, late }: { lead: Lead; late?: boolean }) {
           <span className="truncate font-semibold">{lead.name}</span>
           <StageBadge stage={lead.stage} />
         </div>
-        <div className="truncate text-sm text-slate-500">{lead.company || "No company"}</div>
+        <div className="truncate text-sm text-slate-500">{lead.company || "No business name"}</div>
         {lead.next_follow_up && (
           <div className={`text-sm font-medium ${late ? "text-red-600" : "text-slate-600"}`}>
             {whenText(lead.next_follow_up)}

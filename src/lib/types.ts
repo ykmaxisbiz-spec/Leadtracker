@@ -1,16 +1,24 @@
-export const STAGES = ["new", "talking", "won", "lost"] as const;
+export const STAGES = ["new", "contacted", "demo", "quoted", "won", "lost"] as const;
 export type Stage = (typeof STAGES)[number];
 
 export const STAGE_LABEL: Record<Stage, string> = {
   new: "New",
-  talking: "Talking",
+  contacted: "Contacted",
+  demo: "Demo booked",
+  quoted: "Quotation sent",
   won: "Won",
   lost: "Lost",
 };
 
+/** Stages that still need follow-up. */
+export const OPEN_STAGES: Stage[] = ["new", "contacted", "demo", "quoted"];
+export const isOpen = (s: Stage) => OPEN_STAGES.includes(s);
+
 export const STAGE_COLOR: Record<Stage, string> = {
   new: "bg-sky-100 text-sky-800",
-  talking: "bg-amber-100 text-amber-800",
+  contacted: "bg-amber-100 text-amber-800",
+  demo: "bg-violet-100 text-violet-800",
+  quoted: "bg-orange-100 text-orange-800",
   won: "bg-green-100 text-green-800",
   lost: "bg-gray-200 text-gray-700",
 };
@@ -34,4 +42,4 @@ export type Note = {
   created_at: string;
 };
 
-export const SOURCES = ["Walk-in", "Phone call", "Website", "Friend", "Event", "Facebook", "Other"];
+export const SOURCES = ["Facebook ad", "Walk-in", "Referral", "Website", "Roadshow", "Other"];
