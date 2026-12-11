@@ -23,7 +23,7 @@ export default async function TodayPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">Who to call</h1>
+      <h1 className="text-2xl font-bold">Due today</h1>
       <p className="mb-5 text-slate-500">
         {late.length + due.length === 0
           ? "You're all done for today. Nice work!"

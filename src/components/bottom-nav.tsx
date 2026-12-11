@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const items = [
-  { href: "/", label: "Today", icon: "📅" },
+  { href: "/", label: "Due today", icon: "📅" },
+  { href: "/pipeline", label: "Pipeline", icon: "📊" },
   { href: "/leads", label: "All leads", icon: "👥" },
   { href: "/leads/new", label: "Add lead", icon: "➕" },
 ];
