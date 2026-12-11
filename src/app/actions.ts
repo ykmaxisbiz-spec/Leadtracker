@@ -28,7 +28,16 @@ export async function logIn(_prev: FormState, form: FormData): Promise<FormState
     email: text(form, "email"),
     password: text(form, "password"),
   });
-  if (error) return { error: "Email or password is wrong. Please try again.", values: kept(form) };
+  if (error) {
+    const wrongLogin = error.status === 400 || error.code === "invalid_credentials";
+    if (!wrongLogin) console.error("Login failed:", error.status, error.code, error.message);
+    return {
+      error: wrongLogin
+        ? "Email or password is wrong. Please try again."
+        : "Can't reach the database right now. Please tell your manager (check the Supabase settings in Vercel).",
+      values: kept(form),
+    };
+  }
   redirect("/");
 }
 
