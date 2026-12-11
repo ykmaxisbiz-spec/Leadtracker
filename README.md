@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Follow-ups: lead follow-up tracker
 
-## Getting Started
+A phone-first app for 5 salespeople. Each person logs in, sees who to call today,
+taps to call or WhatsApp, writes a short note and picks the next follow-up date.
 
-First, run the development server:
+- **Screens:** Log in, Today (Late / Today / Coming up), All leads (search), Add lead, Lead page.
+- **Data:** Supabase (`profiles`, `leads`, `notes`). Safety rules make sure each
+  salesperson can only see and change their own leads.
+- **Keys:** never in the code. They live in `.env.local` on your computer and in
+  Vercel's Environment Variables. `.env.local` is ignored by git.
+- **Data is dummy only:** 5 test salespeople (`aina@`, `ben@`, `chitra@`, `daniel@`,
+  `farah@example.com`) and 40 fake leads.
+
+## Step 1. Make the Supabase project
+
+1. Go to https://supabase.com, sign in and click **New project**.
+2. When it is ready, open **SQL Editor → New query**, paste everything from
+   `supabase/schema.sql`, and click **Run**.
+3. Open **Project Settings → API Keys**. You need three things:
+   the **Project URL**, the **publishable key** (`sb_publishable_…`) and the
+   **secret key** (`sb_secret_…`). Keep the secret key private.
+
+## Step 2. Run it on your computer
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local     # then open .env.local and fill it in
+npm run seed                   # loads the dummy salespeople and leads
+npm run dev                    # open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+In `.env.local`, `SEED_PASSWORD` is the password the 5 test salespeople will use.
+Pick any password with 8 or more characters.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Step 3. Put it online with Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push this folder to a new **private** GitHub repo.
+2. In https://vercel.com click **Add New → Project** and pick that repo.
+3. Under **Environment Variables** add only these:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   - `APP_TIMEZONE` = `Asia/Kuala_Lumpur`
+   Do **not** add `SUPABASE_SECRET_KEY` or `SEED_PASSWORD` to Vercel.
+4. Click **Deploy**. Open the link on your phone and log in.
 
-## Learn More
+Tip: on the phone, use "Add to Home Screen" so it opens like an app.
 
-To learn more about Next.js, take a look at the following resources:
+## Adding real salespeople later
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Supabase → **Authentication → Users → Add user**. Tick "Auto confirm" and put the
+person's name in the user metadata as `{"full_name": "Their Name"}`.
